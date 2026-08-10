@@ -21,8 +21,18 @@ The projects in this collection are intentionally presented as academic labs, ex
 ```text
 machine-learning-academic-projects/
 |-- README.md
+|-- requirements.txt
 |-- .gitignore
+|-- src/
+|   `-- cars_case_study.py
+|-- tests/
+|   `-- test_cars_case_study.py
+|-- scripts/
+|   |-- bootstrap_data.py
+|   |-- rebuild_notebooks.py
+|   `-- validate_notebook.py
 |-- notebooks/
+|   |-- used_cars_certification_case_study.ipynb
 |   `-- original/
 |       `-- new_and_used_cars_original.ipynb
 |-- docs/
@@ -42,3 +52,18 @@ machine-learning-academic-projects/
   strategy are clearly justified
 - prefer honest documentation over inflated claims
 
+## Rebuilt case study
+
+The collection now includes a reproducible notebook rebuilt from the original idea while being honest
+about the missing private CSV:
+
+- `notebooks/used_cars_certification_case_study.ipynb`
+
+Generate the synthetic dataset, run the tests and validate the notebook with:
+
+```bash
+python scripts/bootstrap_data.py
+python scripts/rebuild_notebooks.py
+pytest
+python scripts/validate_notebook.py notebooks/used_cars_certification_case_study.ipynb
+```
